@@ -17,15 +17,13 @@ def gen_fig():
     pt.scatter(np.random.randn(100), ax=AX[0], ms=5)
     pt.set_plot(AX[0], xlabel='obs #', 
                 ylabel='value')
-    pt.annotate(AX[0], 'A', (-0.4, 1.05), 
-                fontsize=8, bold=True)
+    pt.annotate(AX[0], 'A', (-0.4, 1.05), bold=True)
     AX[1].hist(np.random.randn(100))
     AX[1].hist(np.random.randn(100))
     pt.set_plot(AX[1], ylabel='hist', xlabel='value')
     pt.annotate(AX[1], 'some\nlabel', (1,1), 
                 va='top', ha='right', fontsize=6)
-    pt.annotate(AX[1], 'B', (-0.25, 1.05), 
-                fontsize=8, bold=True)
+    pt.annotate(AX[1], 'B', (-0.25, 1.05), bold=True)
     return fig
 
 fig = gen_fig()
@@ -123,4 +121,32 @@ fig = pt.multipanel_figure(panels,
                            figsize=('2-columns', 6))
 pt.add_labels(fig, labels)
 
+# %%
+##################################################
+####    figures with layers for animations  ######
+####                            ##################
+##################################################
+
+pt.set_style('slides-dark')
+
+fig, AX = plt.subplots(2,2)
+
+# pt.scatter returns (fig, ax): take the points just plotted from the axes
+pt.scatter(np.random.randn(100), ax=AX[0][0], ms=25)
+s1 = AX[0][0].collections[-1]
+pt.scatter(np.random.randn(100), ax=AX[0][0], ms=25)
+s2 = AX[0][0].collections[-1]
+pt.set_plot(AX[0][0], xlabel='obs #', ylabel='value')
+
+# h1 = AX[1][0].hist(np.random.randn(100))
+# h2 = AX[1][0].hist(np.random.randn(100))
+
+pt.set_plot(AX[1][0], ylabel='hist', xlabel='value')
+
+a1 = pt.annotate(fig, 'some label', (1,1), va='top', ha='right')
+a2 = pt.annotate(fig, 'some label', (0,0))
+
+pt.save_layers(fig, 
+               'fig.svg',
+               [[s1], [s2,a1], [a2]])
 # %%

@@ -15,6 +15,8 @@ def annotate(stuff, s, xy,
              weight='normal', style='normal'):
     """
     stuff can be either a figure or a subplot
+
+    returns the annotation (e.g. for pt.save_layers)
     """
     if bold and (weight=='normal'):
         weight = 'bold'
@@ -22,12 +24,12 @@ def annotate(stuff, s, xy,
         style = 'italic'
 
     if type(stuff)==Figure: # if figure, no choice, if figure relative coordinates
-        plt.annotate(s, xy, xycoords='figure fraction',
+        return plt.annotate(s, xy, xycoords='figure fraction',
                      weight=weight, fontsize=fontsize, style=style,
                      color=color, rotation=rotation, ha=ha, va=va,
                      clip_on=clip_on)
     else: # means subplot
-        stuff.annotate(s, xy, xycoords=xycoords,
+        return stuff.annotate(s, xy, xycoords=xycoords,
                        weight=weight, fontsize=fontsize, style=style,
                        color=color, rotation=rotation, ha=ha, va=va,
                        clip_on=clip_on)

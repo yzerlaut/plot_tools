@@ -37,7 +37,7 @@ pt.save_layers(fig, 'figure.svg',
                labels=['control', 'treated', 'summary'])  # optional layer names
 ```
 
-Layer elements can be lines, scatters, `ax.bar(...)` / `ax.hist(...)` / `ax.errorbar(...)` results, texts, legends or whole axes. A layer is drawn on top of the previous ones, whatever the `zorder`.
+Layer elements can be lines, scatters, `ax.bar(...)` / `ax.hist(...)` / `ax.errorbar(...)` results, texts, legends or whole axes. `pt.annotate` returns its text; `pt.scatter` / `pt.plot` return `(fig, ax)`, so take what they just drew from the axes: `ax.collections[-1]` (scatter points) or `ax.lines[-1]` (a line). `save_layers` warns if a layer contains `None`, a whole axes, or an element already in another layer. A layer is drawn on top of the previous ones, whatever the `zorder`.
 
 ## Figure size
 

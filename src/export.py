@@ -185,7 +185,26 @@ def save_layers(fig, fig_name, layers,
         labels = ['layer %i' % (k+1) for k in range(len(layers))]
 
     # tag the elements of each layer (unique svg ids), keeping their gids
+    from matplotlib.axes import Axes
+    for k, layer in enumerate(layers):
+        items = layer if isinstance(layer, (list, tuple)) else [layer]
+        if any(item is None for item in items):
+            print('[!!] save_layers: layer %i contains None (did the plotting'
+                  ' function return its artist?)' % (k+1))
     artists = [_flatten_artists(layer) for layer in layers]
+    seen = {}
+    for k, layer in enumerate(artists):
+        for a in layer:
+            if a in seen and seen[a]!=k:
+                print('[!!] save_layers: %s is in layers %i and %i,'
+                      ' kept in layer %i' % (type(a).__name__, seen[a]+1, k+1, seen[a]+1))
+            seen.setdefault(a, k)
+            if isinstance(a, Axes):
+                print('[!!] save_layers: a whole axes is in layer %i'
+                      ' (its frame, ticks & labels appear with that layer).'
+                      ' pt.scatter/pt.plot return (fig, ax): take the artist with'
+                      ' e.g. ax.collections[-1] or ax.lines[-1]' % (k+1))
+    artists = [[a for a in layer if seen[a]==k] for k, layer in enumerate(artists)]
     previous_gids = {}
     for k, layer in enumerate(artists):
         for i, a in enumerate(layer):
