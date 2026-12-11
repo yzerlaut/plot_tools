@@ -15,7 +15,7 @@ def compute_axes_args(axes_args,
 
 def set_plot(ax,
              spines=['left', 'bottom'],
-             num_xticks=3, num_yticks=3,
+             num_xticks=4, num_yticks=3,
              xlabel='', ylabel='', title='',
              tck_outward=3, tck_length=4,
              xticks=None, yticks=None,
@@ -97,7 +97,7 @@ def set_plot(ax,
     # x-Ticks
     if xscale=='already-log10':
         set_ticks_to_log10_axis(ax.axes.xaxis, np.power(10, xlim))
-    elif (xticks is None) and ('bottom' or 'top' in spines):
+    elif (xticks is None) and (('bottom' in spines) or ('top' in spines)):
         ax.xaxis.set_major_locator( MaxNLocator(nbins = num_xticks) )
     else:
         ax.xaxis.set_minor_formatter(NullFormatter())
@@ -114,7 +114,7 @@ def set_plot(ax,
     # y-Ticks
     if yscale=='already-log10':
         set_ticks_to_log10_axis(ax.axes.yaxis, np.power(10, ylim))
-    elif (yticks is None) and ('left' or 'right' in spines):
+    elif (yticks is None) and (('left' in spines) or ('right' in spines)):
         ax.yaxis.set_major_locator( MaxNLocator(nbins = num_yticks) )
     else:
         ax.yaxis.set_minor_formatter(NullFormatter())

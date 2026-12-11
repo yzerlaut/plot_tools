@@ -1,5 +1,5 @@
 import os, pathlib
-from matplotlib import pylab
+from matplotlib import pyplot
 
 from .src.inset import *
 from .src.adjust_plots import *
@@ -22,16 +22,16 @@ def set_style(label='manuscript'):
     set the matplotlib style sheet
     """
     if label in ['manuscript', 'default']:
-        pylab.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
+        pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'manuscript.py'))
     elif label in ['dark-notebook']:
-        pylab.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
+        pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'dark-notebook.py'))
     elif label in ['dark']:
-        pylab.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
+        pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'dark.py'))
     else:
-        pylab.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
+        pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'manuscript.py'))
 
 set_style('default')
