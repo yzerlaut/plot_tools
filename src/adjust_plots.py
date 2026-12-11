@@ -15,7 +15,7 @@ def compute_axes_args(axes_args,
 
 def set_plot(ax,
              spines=['left', 'bottom'],
-             num_xticks=4, num_yticks=3,
+             num_xticks=3, num_yticks=3,
              xlabel='', ylabel='', title='',
              tck_outward=3, tck_length=4,
              xticks=None, yticks=None,
