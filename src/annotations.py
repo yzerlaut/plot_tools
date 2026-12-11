@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pylab as plt
 from matplotlib.figure import Figure
+import datetime
 
 from .inset import inset
 
@@ -14,6 +15,8 @@ def annotate(stuff, s, xy,
              weight='normal', style='normal'):
     """
     stuff can be either a figure or a subplot
+
+    returns the annotation (e.g. for pt.save_layers)
     """
     if bold and (weight=='normal'):
         weight = 'bold'
@@ -21,12 +24,12 @@ def annotate(stuff, s, xy,
         style = 'italic'
 
     if type(stuff)==Figure: # if figure, no choice, if figure relative coordinates
-        plt.annotate(s, xy, xycoords='figure fraction',
+        return plt.annotate(s, xy, xycoords='figure fraction',
                      weight=weight, fontsize=fontsize, style=style,
                      color=color, rotation=rotation, ha=ha, va=va,
                      clip_on=clip_on)
     else: # means subplot
-        stuff.annotate(s, xy, xycoords=xycoords,
+        return stuff.annotate(s, xy, xycoords=xycoords,
                        weight=weight, fontsize=fontsize, style=style,
                        color=color, rotation=rotation, ha=ha, va=va,
                        clip_on=clip_on)
@@ -263,6 +266,14 @@ def add_labels(fig, labels):
                  xycoords='figure fraction',
                  ha='right', bold=True, fontsize='large')
 
+def timestamp(fig):
+    timestamp = \
+        datetime.datetime.now().strftime("%Y-")+\
+        datetime.datetime.now().strftime("%m-")+\
+        datetime.datetime.now().strftime("%d-")+\
+        datetime.datetime.now().strftime("%H:%M:%S ")
+    annotate(fig, timestamp, (.999,.999), 
+             va='top', ha='right', fontsize=4)
 
 if __name__=='__main__':
 

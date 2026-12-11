@@ -16,6 +16,7 @@ from .src.scatter import scatter
 from .src.time_freq import time_freq, time_freq_signal
 from .src.morphologies import nrnvyz
 from .src.surface import twoD_plot, matrix
+from .src.images import image, load_image
 
 def set_style(label='manuscript'):
     """
@@ -30,6 +31,10 @@ def set_style(label='manuscript'):
     elif label in ['dark']:
         pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'dark.py'))
+    elif label in ['slides-light', 'slides-dark']:
+        # matched to the 16:9 Quarto talk template (full slide frame)
+        pylab.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
+                                    'style-sheets', label+'.py'))
     else:
         pyplot.style.use(os.path.join(pathlib.Path(__file__).resolve().parent,
                                     'style-sheets', 'manuscript.py'))
